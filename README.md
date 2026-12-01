@@ -1,17 +1,27 @@
-# Official Travel Advisory Comparator — US, UK & Canada
+# Travel Advisory API — US State Dept, UK FCDO & Canada
 
-Look up **one country or territory** and get its current **official government travel advisories**
-from the **U.S. Department of State**, the **U.K. Foreign, Commonwealth & Development Office (FCDO)**
-and the **Government of Canada**, side by side, as **one structured JSON record**.
+Give a country and get the current official travel advisory from three governments in one JSON record:
 
-Each government uses its own wording and scale ("Level 3: Reconsider Travel", "advises against all
-but essential travel to parts", "Exercise a high degree of caution"). This Actor keeps that native
-wording and adds a **normalized 1–4 severity**, **available regional (sub-national) warnings**, **risk
-categories**, source dates and **official source URLs**. That way you can **compare travel advisories**
-and check for disagreement between governments without scraping three websites.
+- **Data returned:** each government's own advisory level and wording, a shared 1–4 severity (1 normal precautions, 4 avoid all travel), regional (sub-national) warnings where the source publishes them, risk categories (crime, terrorism, health, …), and whether the governments disagree.
+- **Official sources:** U.S. Department of State travel advisories feed, U.K. Foreign, Commonwealth & Development Office travel advice (GOV.UK Content API), Government of Canada travel advice (travel.gc.ca).
+- **Freshness:** every run reads all three sources live. Each advisory carries the source's own last-updated date (`sourceUpdatedAt`).
+- **History:** current advisories only. No archive or change history.
 
-It is a deterministic data utility, not a chatbot. It uses no LLM and no browser. It reads the
-governments' own published data feeds, and the same input always produces the same structure.
+## Example output (Trinidad and Tobago, checked 2026-10-07)
+
+| Government | Official level | Official wording | Shared severity (1–4) | Regional max | Source updated |
+|---|---|---|---|---|---|
+| U.S. State Department | Level 3 | Reconsider Travel | 3 | n/a (not in feed) | 2026-04-13 |
+| U.K. FCDO | no national level | (none issued) | 1 | n/a | 2026-09-21 |
+| Canada | advisory-state 1 | Exercise a high degree of caution | 2 | 3 | 2026-09-24 |
+
+Severity spread 2 → `materialDisagreement: true`.
+
+## How to use it
+
+1. Enter a country name or ISO code in **Destination** (for example `Mexico` or `MX`).
+2. Click **Start**. One run returns one record.
+3. Read the record in the **Overview** table, or call the Actor from the API, MCP or a workflow tool.
 
 ## What you can use it for
 
@@ -315,6 +325,9 @@ advisory", or add this Actor as a tool directly. Call it with `{"destination": "
 `status`, `advisories[].normalizedSeverity` and `comparison`.
 
 ## FAQ
+
+- **What do travel advisory levels mean?** Each government uses its own scale. The U.S. uses Levels 1–4, the U.K. uses "advise against" statements, and Canada uses four advisory states. This Actor returns each one verbatim and also maps all three to a shared 1–4 scale.
+- **Travel advisory vs travel warning?** The U.S. now issues only "travel advisories" (Levels 1–4). The U.K. issues "travel advice", and its warnings are statements that advise against all or all-but-essential travel. The Actor returns each government's own terms.
 
 **Does it call an LLM?** No. Parsing is rule-based, so outputs are reproducible.
 
