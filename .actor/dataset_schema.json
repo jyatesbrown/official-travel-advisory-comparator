@@ -95,6 +95,7 @@
                 "type": "string"
             },
             "sourcesRequested": {
+                "description": "Governments requested: US, UK, CA.",
                 "items": {
                     "enum": [
                         "US",
@@ -106,6 +107,7 @@
                 "type": "array"
             },
             "sourcesSucceeded": {
+                "description": "Governments whose advisory was retrieved and parsed.",
                 "items": {
                     "enum": [
                         "US",
@@ -117,6 +119,7 @@
                 "type": "array"
             },
             "sourcesFailed": {
+                "description": "Governments whose advisory could not be retrieved or parsed.",
                 "items": {
                     "enum": [
                         "US",
@@ -128,6 +131,7 @@
                 "type": "array"
             },
             "errors": {
+                "description": "One entry per failed source, with a controlled error code.",
                 "items": {
                     "properties": {
                         "sourceCode": {
@@ -177,6 +181,7 @@
                 "type": "array"
             },
             "advisories": {
+                "description": "One normalized advisory per successful government source.",
                 "items": {
                     "properties": {
                         "sourceCode": {
@@ -446,7 +451,8 @@
                                     {
                                         "type": "null"
                                     }
-                                ]
+                                ],
+                                "description": "Lowest normalized overall severity across sources."
                             },
                             "highestOverallSeverity": {
                                 "anyOf": [
@@ -458,7 +464,8 @@
                                     {
                                         "type": "null"
                                     }
-                                ]
+                                ],
+                                "description": "Highest normalized overall severity across sources."
                             },
                             "severitySpread": {
                                 "anyOf": [
@@ -565,6 +572,7 @@
                                 "type": "array"
                             },
                             "sourcesAtHighestOverallSeverity": {
+                                "description": "Sources whose overall advice is at highestOverallSeverity.",
                                 "items": {
                                     "enum": [
                                         "US",
@@ -614,6 +622,7 @@
                         "description": "Pay-per-event name charged, if billable."
                     },
                     "reason": {
+                        "description": "Why the lookup was or was not charged.",
                         "type": "string"
                     }
                 },
