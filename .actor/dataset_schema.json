@@ -88,7 +88,8 @@
                     "iso3",
                     "matchMethod"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "Destination as supplied and as resolved."
             },
             "checkedAt": {
                 "description": "ISO-8601 UTC time of the lookup.",
@@ -159,7 +160,8 @@
                                 "UNEXPECTED_SOURCE_FORMAT",
                                 "INVALID_DESTINATION"
                             ],
-                            "type": "string"
+                            "type": "string",
+                            "description": "Controlled error code."
                         },
                         "message": {
                             "description": "Public error message (no stack traces).",
@@ -261,7 +263,8 @@
                                 "type",
                                 "description"
                             ],
-                            "type": "object"
+                            "type": "object",
+                            "description": "The government's own advisory scale (numbered or categorical)."
                         },
                         "normalizedSeverity": {
                             "properties": {
@@ -318,7 +321,8 @@
                                 "hasRegionalEscalation",
                                 "basis"
                             ],
-                            "type": "object"
+                            "type": "object",
+                            "description": "Overall and regional advice on a shared 1-4 scale (1 normal precautions, 4 avoid all travel)."
                         },
                         "riskCategories": {
                             "description": "Controlled-vocabulary risk categories (deterministic mapping).",
@@ -548,7 +552,8 @@
                                     "sourcesUnavailable",
                                     "allRequestedSourcesKnown"
                                 ],
-                                "type": "object"
+                                "type": "object",
+                                "description": "Which successfully retrieved sources have known vs unknown regional-warning status."
                             },
                             "regionalWarningConclusion": {
                                 "description": "Deterministic cross-source conclusion about regional warnings. warnings_reported: at least one source with available regional coverage reports a regional warning. none_reported is used only when regional coverage is complete for all successfully retrieved requested sources and none reports a regional warning. unknown_due_to_incomplete_coverage means no regional warning was observed but at least one source's regional coverage is unavailable, so the Actor cannot conclude that no regional warnings exist.",
@@ -631,7 +636,8 @@
                     "eventName",
                     "reason"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "Billing decision for this lookup."
             }
         },
         "required": [
