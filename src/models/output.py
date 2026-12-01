@@ -95,7 +95,9 @@ class SourceAdvisory(_Model):
         description="Native national advice wording; null when the source issues no national statement (UK)."
     )
     native_scale: NativeScale = Field(description="The government's own advisory scale (numbered or categorical).")
-    normalized_severity: NormalizedSeverity
+    normalized_severity: NormalizedSeverity = Field(
+        description="Overall and regional advice on a shared 1-4 scale (1 normal precautions, 4 avoid all travel)."
+    )
     risk_categories: list[str] = Field(description="Controlled-vocabulary risk categories (deterministic mapping).")
     native_risk_labels: list[str] = Field(description="Source labels/headings that produced the risk categories.")
     risk_categories_basis: str = Field(description="Which part of the source the risk categories come from.")
@@ -156,8 +158,8 @@ class ComparisonRegionalCoverage(_Model):
 
 class Comparison(_Model):
     available_severity_values: list[int] = Field(description="Normalized overall severities, in source order.")
-    lowest_overall_severity: Severity | None
-    highest_overall_severity: Severity | None
+    lowest_overall_severity: Severity | None = Field(description="Lowest normalized overall severity across sources.")
+    highest_overall_severity: Severity | None = Field(description="Highest normalized overall severity across sources.")
     severity_spread: int | None = Field(description="max - min overall severity; null with fewer than two values.")
     material_disagreement: bool | None = Field(description="True when severitySpread >= 2; null if not computable.")
     highest_regional_severity: Severity | None = Field(
@@ -183,13 +185,15 @@ class Comparison(_Model):
     sources_with_regional_warnings: list[SourceCode] = Field(
         description="Sources with available regional coverage that report at least one regional warning."
     )
-    sources_at_highest_overall_severity: list[SourceCode]
+    sources_at_highest_overall_severity: list[SourceCode] = Field(
+        description="Sources whose overall advice is at highestOverallSeverity."
+    )
 
 
 class Billing(_Model):
     billable: bool = Field(description="Whether this lookup is charged (one destination-lookup event).")
     event_name: str | None = Field(description="Pay-per-event name charged, if billable.")
-    reason: str
+    reason: str = Field(description="Why the lookup was or was not charged.")
 
 
 class LookupResult(_Model):
@@ -198,12 +202,12 @@ class LookupResult(_Model):
         description="success: all sources ok; partial: >=2 ok, some failed; insufficient_sources: <2 ok; "
         "invalid_destination: input not resolved."
     )
-    query: QueryInfo
+    query: QueryInfo = Field(description="Destination as supplied and as resolved.")
     checked_at: str = Field(description="ISO-8601 UTC time of the lookup.")
-    sources_requested: list[SourceCode]
-    sources_succeeded: list[SourceCode]
-    sources_failed: list[SourceCode]
-    errors: list[LookupError_]
-    advisories: list[SourceAdvisory]
+    sources_requested: list[SourceCode] = Field(description="Governments requested: US, UK, CA.")
+    sources_succeeded: list[SourceCode] = Field(description="Governments whose advisory was retrieved and parsed.")
+    sources_failed: list[SourceCode] = Field(description="Governments whose advisory could not be retrieved or parsed.")
+    errors: list[LookupError_] = Field(description="One entry per failed source, with a controlled error code.")
+    advisories: list[SourceAdvisory] = Field(description="One normalized advisory per successful government source.")
     comparison: Comparison | None = Field(description="Cross-source comparison; null for invalid destinations.")
-    billing: Billing
+    billing: Billing = Field(description="Billing decision for this lookup.")
